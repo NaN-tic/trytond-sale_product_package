@@ -16,7 +16,7 @@ class Package(metaclass=PoolMeta):
             return find_packages
 
         Line = Pool().get('sale.line')
-        for sub_records in grouped_slice(records):
+        for sub_records in grouped_slice(records, count=1000):
             lines = Line.search([
                     ('product_package', 'in', list(map(int, sub_records))),
                     ],
